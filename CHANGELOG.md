@@ -4,7 +4,11 @@
 
 > 面向用户的简明版本见官网 [`/changelog`](https://hitmeup-agent.pages.dev/changelog)（`site/public/changelog.html`）。本文件记录开发者视角的完整变更。
 
-## [Unreleased]
+## [2026-12-03] /start 一次性开通码 + 开源
+
+- 项目以 MIT 协议开源。README 改为「脚本版 / MCP 连接器版」两种接入方式。
+- 官网页脚加 GitHub 链接；/changelog 新增 12 月 3 日条目。
+- /start 上线：填名字、选 AI，复制带一次性开通码的提示词发给 AI 即可开通。
 
 - 新增预览版端到端验收脚本（协议、MCP、一次性开通码、whoami、二维码解码）。
 
