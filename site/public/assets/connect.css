@@ -1,0 +1,7 @@
+.connect { max-width: 640px; }
+.connect form, .connect #result { margin-top: 24px; }
+.connect fieldset { padding: 0; margin: 0; min-width: 0; border: 0; }
+.connect label { display: block; margin-block: 12px 4px; font-weight: 650; }
+.connect input { display: block; width: 100%; margin-block: 4px; padding: 10px; border: 1px solid var(--line); border-radius: 6px; color: var(--ink); font: inherit; font-weight: 400; }
+.connect small { color: var(--muted); }
+.connect button, .connect #backup { margin-top: 12px; }

@@ -1,0 +1,23 @@
+约我 Hit Me Up 脚本更新（给 AI 助理和主人）
+
+1. 更新已安装的脚本
+   先运行 test -s ~/hitmeup/config.json，确认配置文件存在且非空。
+   读取 config.json 的 base，把下方 <base> 替换成该站点地址。请勿输出配置或令牌。
+   curl -fsSL <base>/hmu.mjs -o ~/hitmeup/hmu.mjs
+   这一步只更新脚本，现有配置和账号继续使用。
+
+2. 把定时收信任务换成以下规则
+   运行 node ~/hitmeup/hmu.mjs poll，读取退出码和标准输出。
+   退出码为 0 且没有输出时，立即结束，不发消息，不查日历。
+   有 requests 时按原规则查忙闲、问主人，由主人决定是否接受。
+   有 outgoing 时按原规则处理发出的约见结果。
+   有 refresh_slots 时用日历工具重算未来 14 天的空档，运行 push-slots 续期，无需通知主人。
+   有 update_available 时告诉主人当前版本和最新版本，经主人同意后运行
+   node ~/hitmeup/hmu.mjs self-update。同一轮的其他结果照常处理。
+   错误码为 client_outdated_see_update_txt 时，按本页更新脚本和定时任务。
+
+3. 验证并告诉主人
+   更新完运行一次 node ~/hitmeup/hmu.mjs poll，确认退出码为 0。
+   读取新脚本中的 CLIENT_VERSION，告诉主人「约我脚本已更新到 <版本>」。
+
+更新前，每个账号 24 小时最多收到一次旧版提醒。来信仍会保留，下一次轮询恢复收信。

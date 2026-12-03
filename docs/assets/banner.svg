@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" width="1280" height="320" role="img" aria-label="约我 Hit Me Up — 时间让 AI 对，见面你拍板">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F8FAFC"/>
+      <stop offset="1" stop-color="#EEF2F7"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.85" cy="0" r="0.7">
+      <stop offset="0" stop-color="#2563EB" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#2563EB" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="logo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff5a5f"/>
+      <stop offset="1" stop-color="#ffa45c"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="320" rx="24" fill="url(#bg)"/>
+  <rect width="1280" height="320" rx="24" fill="url(#glow)"/>
+  <rect x="0.5" y="0.5" width="1279" height="319" rx="24" fill="none" stroke="#E2E8F0"/>
+
+  <!-- logo (same as site/public/favicon.svg) -->
+  <g transform="translate(96 96) scale(2)">
+    <rect width="64" height="64" rx="18" fill="url(#logo)"/>
+    <path d="M14 22a8 8 0 0 1 8-8h20a8 8 0 0 1 8 8v12a8 8 0 0 1-8 8H30l-9 8v-8h-1a6 6 0 0 1-6-6z" fill="#fff"/>
+    <circle cx="25" cy="28" r="3" fill="#ff5a5f"/>
+    <circle cx="39" cy="28" r="3" fill="#ff8a5c"/>
+  </g>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', sans-serif">
+    <text x="272" y="148" font-size="56" font-weight="700" fill="#0F172A">约我 <tspan fill="#2563EB">Hit Me Up</tspan></text>
+    <text x="272" y="200" font-size="28" font-weight="500" fill="#1E3A5F">时间让 AI 对，见面你拍板。</text>
+    <text x="272" y="238" font-size="20" fill="#64748B">Let your personal AI assistant book meetups — you approve once.</text>
+  </g>
+
+  <!-- flow chips -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="16" font-weight="600">
+    <g transform="translate(960 88)">
+      <rect width="224" height="40" rx="20" fill="#FFFFFF" stroke="#BFDBFE"/>
+      <text x="112" y="26" text-anchor="middle" fill="#1E40AF">① 访客挑空闲时段</text>
+    </g>
+    <path d="M1072 132 v16" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
+    <g transform="translate(960 152)">
+      <rect width="224" height="40" rx="20" fill="#FFFFFF" stroke="#BFDBFE"/>
+      <text x="112" y="26" text-anchor="middle" fill="#1E40AF">② 你的 AI 定时取信</text>
+    </g>
+    <path d="M1072 196 v16" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
+    <g transform="translate(960 216)">
+      <rect width="224" height="40" rx="20" fill="#ECFDF5" stroke="#A7F3D0"/>
+      <text x="112" y="26" text-anchor="middle" fill="#047857">③ 你说「同意」→ 写日历</text>
+    </g>
+  </g>
+</svg>

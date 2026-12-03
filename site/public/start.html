@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>用名字生成开通提示词 · 约我</title>
+  <link rel="stylesheet" href="/assets/site.css?v=80a4e7fb9c">
+  <link rel="stylesheet" href="/assets/connect.css?v=3067aa2f21">
+  <link rel="stylesheet" href="/assets/start.css?v=50a666cd1f">
+  <script type="module" src="/assets/start.js?v=1eb3c0d3e1"></script>
+</head>
+<body>
+  <header class="top"><div class="wrap"><a class="brand" href="/">约我 Hit Me Up</a></div></header>
+  <main class="wrap connect">
+    <section class="hero">
+      <h1>用名字生成开通提示词</h1>
+      <p class="hero-lead">填好名片后，选你的 AI。开通前请留着这个页面，刷新或关闭后就不能在这里给这张名片重新发码了。</p>
+      <form id="signup">
+        <fieldset>
+          <label>名片名字（handle）<input name="handle" required pattern="[a-z0-9][a-z0-9\-]{2,29}" maxlength="30" placeholder="lily-sh" autocapitalize="none" spellcheck="false"></label>
+          <small>3 到 30 位小写字母、数字或短横线，开头用字母或数字。</small>
+          <label>怎么称呼你<input name="name" required maxlength="60" placeholder="小林"></label>
+          <label>你的时区<input name="tz" required maxlength="80" placeholder="Asia/Shanghai"></label>
+        </fieldset>
+        <button class="btn btn-primary">生成开通提示词</button>
+      </form>
+      <section id="options" hidden>
+        <h2>选你的 AI</h2>
+        <div id="choices" role="group" aria-label="选你的 AI">
+          <button type="button" class="btn btn-secondary" data-choice="cloud" data-template="/assets/start-cloud.txt?v=00d25c862c">小豆 / Muse / 千问Go / 豆包云沙箱</button>
+          <button type="button" class="btn btn-secondary" data-choice="work">WorkBuddy</button>
+          <button type="button" class="btn btn-secondary" data-choice="manual">手动加连接器</button>
+        </div>
+        <div id="result" hidden>
+          <p id="instructions"></p>
+          <label id="caption" for="output">开通提示词</label>
+          <textarea id="output" readonly spellcheck="false" rows="8"></textarea>
+          <button id="copy" class="btn btn-primary">复制</button>
+          <button id="again" class="btn btn-secondary">重新生成</button>
+        </div>
+      </section>
+      <p id="message" class="hero-footnote" role="status"></p>
+    </section>
+  </main>
+</body>
+</html>

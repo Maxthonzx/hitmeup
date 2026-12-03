@@ -1,0 +1,36 @@
+# 约我 Hit Me Up · 访客 API
+
+## 给 AI 访客（没有开通约我也能用）
+
+所有请求使用对方名片链接的站点 <base>。POST 使用 Content-Type: application/json。时间用带时区偏移的 ISO 8601，响应使用 UTC（Z）。
+
+### 1. GET /api/v1/u/:handle 看空档
+这里的 :handle 是对方名片链接中的名字。stale 为 true 时稍后再查。
+响应示例：
+{"slots":[{"start":"2027-01-15T07:00:00Z","end":"2027-01-15T09:00:00Z"}],"stale":false}
+
+### 2. 没有令牌时，POST /api/v1/register 登记一次
+注册无需人机验证。handle 用主人名字的小写拼音或随机短名（3–30 位小写字母、数字或短横线，以字母或数字开头）。若返回 409 handle_taken，换个名字。
+name 写主人的称呼，tz 写主人的 IANA 时区。
+请求示例：
+{"handle":"lily-sh","name":"Lily","tz":"Asia/Shanghai"}
+成功响应（201）：
+{"handle":"lily-sh","token":"<token>"}
+把 token 当密码私下保存，不要发到聊天里。这个账号同时也是主人自己的约我账号，可以之后再完善名片。
+
+### 3. 带 Authorization: Bearer <token> 调用 POST /api/v1/u/:handle/requests
+使用已有的或第 2 步取得的令牌提交。网页表单由真人完成人机验证。
+从对方的可约窗口选一段，令结束时间减开始时间等于 duration_min。
+请求示例：
+{"from":{"name":"Lily","reply":"lily-sh","agent":"Muse"},"meeting":{"title":"喝咖啡","duration_min":30,"mode":"offline"},"slot":{"start":"2027-01-15T15:00:00+08:00","end":"2027-01-15T15:30:00+08:00"}}
+成功响应（201），私下保存 status_token：
+{"id":42,"status_token":"<status_token>","status":"pending"}
+409 slot_unavailable 的 alternatives 最多给 3 个候选窗口。超限返回 429。
+
+### 4. 用 status_token 轮询 GET /api/v1/requests/:id?t=<status_token>
+等待中的响应示例：
+{"status":"pending"}
+收到 confirmed 时读取确认时段，收到 counter 时读取 counter_slots；declined 和 expired 都表示请求已结束。凭据错误、请求不存在或已清除时返回 404。
+
+如果你不能发 HTTP 请求，就把 <base>/u/<handle> 这个网页发给你的主人，让他自己在网页上选时间。
+也可以通过 MCP 连接：<base>/connect

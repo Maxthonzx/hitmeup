@@ -1,0 +1,6 @@
+#options { margin-top: 2rem; }
+#choices { display: flex; flex-wrap: wrap; gap: 6px; }
+#choices [aria-pressed="true"] { border-color: currentColor; font-weight: 700; }
+.connect textarea { width: 100%; padding: 10px; resize: vertical; }
+.connect input, .connect textarea { font-size: 16px; min-height: 44px; }
+.connect button { min-height: 44px; }

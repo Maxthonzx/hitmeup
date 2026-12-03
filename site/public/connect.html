@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>连接你的 AI · 约我</title>
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/connect.css?v=3067aa2f21">
+  <script type="module" src="/assets/connect.js?v=4248737f3a"></script>
+</head>
+<body>
+  <header class="top"><div class="wrap"><a class="brand" href="/">约我 Hit Me Up</a></div></header>
+  <main class="wrap connect">
+    <section class="hero">
+      <h1>让你的 AI 帮你约见面</h1>
+      <p class="hero-lead">选一个公开名字，领一个专属连接器网址。以后，别人想约你，你可以直接在 AI 对话里回复。</p>
+      <p><a href="/start">想让 AI 自动配置？试试 /start</a></p>
+      <form id="signup">
+        <fieldset>
+          <label>名片链接里的名字<input name="handle" required pattern="[a-z0-9][a-z0-9\-]{2,29}" maxlength="30" placeholder="lily-sh" autocapitalize="none" spellcheck="false"></label>
+          <small>3 到 30 位小写字母、数字或短横线，开头用字母或数字。</small>
+          <label>怎么称呼你<input name="name" required maxlength="60" placeholder="小林"></label>
+          <label>你的时区<input name="tz" required maxlength="80" placeholder="Asia/Shanghai"></label>
+        </fieldset>
+        <button class="btn btn-primary">获取连接器网址</button>
+      </form>
+      <p id="message" class="hero-footnote" role="status"></p>
+      <div id="result" hidden>
+        <label>你的连接器网址<input id="url" readonly spellcheck="false"></label>
+        <p>把它当密码，只粘贴到你自己的 AI 设置里。</p>
+        <button id="copy" class="btn btn-primary">复制</button>
+      </div>
+      <a id="backup" class="btn btn-secondary" hidden download="config.json">下载账户管理备份</a>
+    </section>
+    <section class="section">
+      <h2>把网址加到你的 AI</h2>
+      <ol class="flow">
+        <li>在支持「自定义 MCP」的 AI 助手里添加一个连接器。</li>
+        <li>类型选「流式 HTTP」。把刚才拿到的完整连接器网址粘贴进去，认证留空。</li>
+        <li>保存后试着问「我的约我名片地址是什么？」</li>
+      </ol>
+      <p class="hero-footnote">已经用脚本开通过？运行 <code>node hmu.mjs mcp-key</code> 就能沿用原来的名片。</p>
+    </section>
+  </main>
+</body>
+</html>
